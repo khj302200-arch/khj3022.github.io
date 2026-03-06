@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kim Hyang-ja | Graphic Designer</title>
+    <!-- Google Fonts: Montserrat (영문), Noto Sans KR (국문), Chiron GoRound TC (로고 전용) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Chiron+GoRound+TC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-green: #e1eada; /* 세이지 그린 */
+            --pastel-beige: #f5f2ed; /* 샌드 베이지 */
+            --pastel-accent: #d4a373; /* 뮤트 골드 */
+            --pastel-underline: #b8c9af; /* 강조색 */
+            --bg-color: #fafafa;
+            --text-main: #4a4e69; /* 메인 텍스트 색상 */
+            --text-sub: #8e94b2; /* 서브 텍스트 색상 */
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* 폰트 변수 설정 */
+            --font-main: 'Montserrat', 'Noto Sans KR', sans-serif;
+            --font-logo: 'Chiron GoRound TC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.8;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            scroll-behavior: smooth;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header Design --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 10%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 250, 0.8); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: var(--font-logo);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-dot {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--pastel-accent);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--pastel-underline);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            background-color: var(--pastel-beige);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 10rem 10%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: #eee;
+        }
+
+        /* About Section */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+        }
+
+        .profile-img {
+            border-radius: 40px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1.2;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Interest Section */
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .interest-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .interest-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .interest-img-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .interest-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Travel Section Preview */
+        .travel-preview-box {
+            background: var(--pastel-beige);
+            padding: 5rem;
+            border-radius: 50px;
+            text-align: center;
+        }
+
+        .travel-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1.2rem 3rem;
+            background: var(--text-main);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .travel-btn:hover {
+            background: var(--pastel-accent);
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--pastel-green);
+            padding: 6rem 4rem;
+            border-radius: 50px;
+            text-align: center;
+        }
+
+        .copy-btn {
+            background: var(--text-main);
+            color: var(--white);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-family: var(--font-main);
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-sub);
+            font-size: 0.8rem;
+        }
+
+        /* Reveal Logic (스크롤 애니메이션) */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .profile-container, .interest-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo">K. Hyangja <span class="logo-dot"></span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#interest">Interest</a>
+            <!-- 헤더의 Travel Story 링크 수정 -->
+            <a href="travel.html">Travel Story</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>안녕하세요, <span>김향자입니다.</span></h1>
+            <p>디자인과 여행을 통해 세상을 배우고 기록하는 디자이너입니다.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">About</h2>
+        <div class="profile-container">
+            <div class="profile-img">
+                <img src="sk.jpg" alt="김향자 프로필" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            <div class="profile-info">
+                <h3>경험을 디자인하고, 낯선 풍경에서 답을 찾습니다.</h3>
+                <p>단순한 작업물을 넘어, 사용자와 브랜드가 만나는 접점을 고민합니다. 낯선 곳으로 떠나는 여행은 저에게 가장 큰 디자인적 자양분이 됩니다.</p>
+                <div style="margin-top: 2rem;">
+                    <p><strong>Location:</strong> Seoul, Korea</p>
+                    <p><strong>Expertise:</strong> Branding, UX/UI, Photography</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interest Section -->
+    <section id="interest" class="reveal">
+        <h2 class="section-title">Interest</h2>
+        <div class="interest-grid">
+            <div class="interest-card">
+                <div class="interest-img-wrapper">
+                    <img src="Poster.jpg" alt="디자인" onerror="this.src='https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=300'">
+                </div>
+                <h4>Design Focus</h4>
+                <p>본질에 집중하는 미니멀리즘 디자인을 지향합니다.</p>
+            </div>
+            <div class="interest-card">
+                <div class="interest-img-wrapper">
+                    <img src="dog.jpg" alt="강아지" onerror="this.src='https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=300'">
+                </div>
+                <h4>My Dog</h4>
+                <p>가장 친한 친구인 반려견과 매일 새로운 영감을 얻습니다.</p>
+            </div>
+            <div class="interest-card">
+                <div class="interest-img-wrapper">
+                    <img src="movie.jpg" alt="영화" onerror="this.src='https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300'">
+                </div>
+                <h4>Daily Life</h4>
+                <p>영화 속 미장센을 통해 색감과 구도를 공부합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Preview Section -->
+    <section id="travel-preview" class="reveal">
+        <div class="travel-preview-box">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">My Travel Story</h2>
+            <p>세상의 다양한 색채를 기록한 저의 여행 이야기를 만나보세요.</p>
+            <!-- 본문 하단 미리보기 버튼의 Travel Story 링크 수정 -->
+            <a href="travel.html" class="travel-btn">VIEW ALL STORIES</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="contact-box">
+            <h2>함께 이야기를 나눠볼까요?</h2>
+            <p>디자인 의뢰 및 협업 문의는 언제든 환영합니다.</p>
+            <div style="margin: 3rem 0; display: flex; justify-content: center; gap: 2rem;">
+                <a href="mailto:hyangja.kim@design.com" style="color: var(--text-main); font-weight: 700; text-decoration: none;">Email</a>
+                <a href="#" style="color: var(--text-main); font-weight: 700; text-decoration: none;">Instagram</a>
+            </div>
+            <button onclick="copyEmail()" class="copy-btn">COPY EMAIL ADDRESS</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 KIM HYANGJA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // 부드러운 스크롤 효과
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 이메일 주소 복사 기능
+        function copyEmail() {
+            const email = "hyangja.kim@design.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            const btn = event.target;
+            btn.innerText = "COPIED!";
+            setTimeout(() => btn.innerText = "COPY EMAIL ADDRESS", 2000);
+        }
+
+        // 스크롤 시 요소 나타나기 애니메이션 (Reveal Animation)
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) el.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // 초기 로드 시 실행
+    </script>
+</body>
+</html>
